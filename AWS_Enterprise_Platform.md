@@ -1,10 +1,4 @@
-# AWS Enterprise Platform Interview Notes
-
-## Interview Positioning
-
-I explain these AWS services as one **enterprise governance and account-vending model**, not as isolated features. The objective is to provide secure, repeatable AWS accounts where governance, identity, logging, security controls, networking, monitoring, and baseline configuration are applied consistently and automatically.
-
----
+### AWS Enterprise Platform Interview Notes
 
 ## 1. 60-Second Enterprise Architecture Answer
 
