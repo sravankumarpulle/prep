@@ -1,10 +1,4 @@
-# AWS Networking, IAM, VPC Endpoints, Firewall and Load Balancer Interview Guide
-
-## Interview Positioning
-
-I explain AWS networking as an end-to-end traffic and security model, not as isolated services. My design goal is to keep workloads private, distribute them across Availability Zones, control every network path, enforce least privilege, and troubleshoot using evidence from routes, logs, metrics, and application health.
-
----
+### AWS Networking, IAM, VPC Endpoints, Firewall and Load Balancer Interview Guide
 
 ## 1. Strong 60-Second Answer
 
@@ -55,7 +49,20 @@ Workload VPCs <-> Transit Gateway <-> Inspection VPC / Shared Services
 - Avoid public IP addresses on application and database resources unless there is a justified requirement.
 
 ---
+## VPC Endpoint Types
+The three endpoint types I focus on in interviews are **Gateway**, **Interface**, and **Gateway Load Balancer** endpoints.
 
+| Endpoint type | Used for | How traffic is connected | Main controls | Typical cost model |
+
+| Gateway endpoint |I use a Gateway endpoint for S3 and DynamoDB when workloads in the VPC need direct private access through route tables, Gateway endpoints do not use Security Groups and have no hourly endpoint charge, Endpoint policy, IAM, resource policy
+
+| Interface endpoint |  I use an Interface endpoint for supported services that use AWS PrivateLink and private endpoint ENIs. Interface endpoints use Security Groups and private DNS and have hourly, endpoint policy where supported and data-processing costs.
+
+| Gateway Load Balancer endpoint | Transparent insertion of supported virtual network appliances | Route-table target that sends traffic through a Gateway Load Balancer service | Routes, appliance policy, security architecture | Endpoint and data-processing charges |
+
+### S3 design choice
+S3 supports both gateway and interface endpoint patterns. For same-VPC workloads, the gateway endpoint is usually the simpler and lower-cost option. 
+An S3 interface endpoint is considered when a PrivateLink ENI-based path is required, such as specific hybrid or centrally managed DNS/connectivity patterns. Validate DNS mode, routing, and cost before selecting it.
 ## 3. Public and Private Subnets
 
 ### Interview question: What makes a subnet public?
@@ -129,14 +136,67 @@ Private workload -> VPC endpoint -> Supported service
 ```
 
 ## 6. VPC Endpoint Types
+## VPC Endpoint Types
 
 The three endpoint types I focus on in interviews are **Gateway**, **Interface**, and **Gateway Load Balancer** endpoints.
 
 | Endpoint type | Used for | How traffic is connected | Main controls | Typical cost model |
 |---|---|---|---|---|
-| Gateway endpoint | Amazon S3 and DynamoDB | Adds service prefix-list routes to selected route tables | Endpoint policy, IAM, resource policy | No hourly endpoint charge |
-| Interface endpoint | Supported AWS, partner, marketplace, and private endpoint services | Creates endpoint ENIs with private IP addresses in selected subnets; powered by AWS PrivateLink | Security Groups, private DNS, endpoint policy where supported, IAM | Hourly per AZ plus data processing |
+| Gateway endpoint | Amazon S3 and DynamoDB | Adds service prefix-list routes to selected route tables | Endpoint policy, IAM, resource policy | No hourly endpoint charge | 
+| Interface endpoint | Supported AWS private endpoint services | Creates endpoint ENIs with private IP addresses in selected subnets; powered by AWS PrivateLink | Security Groups, private DNS, endpoint policy where supported, IAM | Hourly per AZ plus data processing |
 | Gateway Load Balancer endpoint | Transparent insertion of supported virtual network appliances | Route-table target that sends traffic through a Gateway Load Balancer service | Routes, appliance policy, security architecture | Endpoint and data-processing charges |
+
+---
+
+## 8. Endpoint Policy vs IAM Policy
+
+### Interview answer
+
+> An endpoint policy controls what principals, actions, and resources are permitted through that endpoint. An IAM policy controls what the principal is authorized to do. Network connectivity through the endpoint does not grant service access.
+
+A successful request may require all applicable controls to allow it:
+
+```text
+SCP / RCP boundary
+        +
+IAM identity policy
+        +
+Permissions boundary
+        +
+Session policy
+        +
+VPC endpoint policy
+        +
+Resource policy
+        +
+KMS key policy, when applicable
+        =
+Effective permission
+```
+
+An applicable explicit deny overrides an allow.
+
+### Example restrictive S3 gateway endpoint policy
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::company-app-config/*"
+    }
+  ]
+}
+```
+
+In production, also restrict the principal and apply the corresponding bucket policy and IAM role permissions.
+
+---
 
 ### 6.1 Gateway Endpoint
 
