@@ -1,9 +1,16 @@
-# Behavioral and Management Interview Questions
+### Behavioral and Management Interview Questions
 
 ## How would you rate yourself from 1 to 10?
 
 > “I would rate myself **8 out of 10**. I have strong hands-on experience in Azure, AKS, Kubernetes, Terraform, CI/CD, GitOps and production troubleshooting. I can independently handle complex incidents and automation work. I leave room for improvement because cloud and platform engineering continue to evolve, and I am currently strengthening my knowledge in AWS architecture, governance and EKS.”
 
+## Have you managed or mentored junior team members?
+> “Yes. I have coordinated and supported an L2 operations team. I helped them with incident troubleshooting, Kubernetes checks, application health validation, standard operating procedures and escalation criteria.
+>
+> I also encouraged the team to resolve known issues using runbooks, while complex infrastructure or production problems were escalated to the L3 or SRE team.”
+
+> **Interview note:** Use **guided**, **mentored** or **coordinated**.
+---
 ## 1. What do you do when things are not going in the right direction?
 
 > “First, I remain calm and assess the situation using facts. I check the business impact, technical risks, logs, monitoring alerts and any recent changes. If the current approach is not working, I communicate the issue clearly, propose alternative options and involve the appropriate senior engineers or application owners.
@@ -25,16 +32,6 @@
 ### Example
 
 > “For an AKS infrastructure change, I would first validate it in a lower environment, collect monitoring results, document the rollback steps and then present the evidence to the senior engineers before requesting production approval.”
-
----
-
-## 3. Have you managed or mentored junior team members?
-
-> “Yes. I have coordinated and supported an L2 operations team. I helped them with incident troubleshooting, Kubernetes checks, application health validation, standard operating procedures and escalation criteria.
->
-> I also encouraged the team to resolve known issues using runbooks, while complex infrastructure or production problems were escalated to the L3 or SRE team.”
-
-> **Interview note:** Use **guided**, **mentored** or **coordinated** instead of saying you formally managed them, unless they directly reported to you.
 
 ---
 
