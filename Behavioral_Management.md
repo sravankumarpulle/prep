@@ -1,8 +1,8 @@
 # Behavioral and Management Interview Questions
 
-These answers reflect my experience as an **SRE/DevOps engineer**, coordinating with senior engineers and guiding an **L2 support team**.
+## How would you rate yourself from 1 to 10?
 
----
+> “I would rate myself **8 out of 10**. I have strong hands-on experience in Azure, AKS, Kubernetes, Terraform, CI/CD, GitOps and production troubleshooting. I can independently handle complex incidents and automation work. I leave room for improvement because cloud and platform engineering continue to evolve, and I am currently strengthening my knowledge in AWS architecture, governance and EKS.”
 
 ## 1. What do you do when things are not going in the right direction?
 
@@ -66,14 +66,6 @@ These answers reflect my experience as an **SRE/DevOps engineer**, coordinating 
 ### Short answer
 
 > “I use an impact-and-urgency model. A production incident affecting users takes priority over planned work. I communicate the change in priorities to stakeholders, assign owners where possible and return to the planned tasks after stabilizing the service.”
-
----
-
-## 6. How would you rate yourself from 1 to 10?
-
-> “I would rate myself **8 out of 10**. I have strong hands-on experience in Azure, AKS, Kubernetes, Terraform, CI/CD, GitOps and production troubleshooting. I can independently handle complex incidents and automation work. I leave room for improvement because cloud and platform engineering continue to evolve, and I am currently strengthening my knowledge in AWS architecture, governance and EKS.”
-
-> **Interview note:** Avoid answering **10 out of 10**, because it can suggest that you do not see any development areas.
 
 ---
 
