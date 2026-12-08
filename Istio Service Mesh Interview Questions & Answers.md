@@ -1,7 +1,4 @@
 # Istio Service Mesh, AKS Traffic Management and NGINX: Senior DevOps/SRE Interview Guide
-
-> **How to use:** Answers are written in natural first-person interview language. The architecture and incident examples are representative enterprise scenarios, **not verified accounts of incidents you personally handled**. Customize any claim about production implementation, incident ownership, or tooling to your actual PwC/AKS work. Your stated background: end-to-end Istio setup at PwC; AKS with Helm-managed Istio sidecars, ingress gateway and upgrades; NGINX ingress and reverse proxy experience.
-
 ## 1. Service Mesh and Istio fundamentals
 
 ### Q1. What is a service mesh and why would you use one?
