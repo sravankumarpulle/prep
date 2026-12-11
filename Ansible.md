@@ -1,7 +1,4 @@
-# Ansible Interview Questions and Answers: VMware, Web Apps, and Secrets
-
-Short, natural answers for DevOps / SRE interviews, followed by a practical VMware automation example.
-
+## Ansible Interview Questions and Answers: VMware, Web Apps, and Secrets
 ## 1. What is configuration management?
 
 **Interview answer:** Configuration management means maintaining servers and applications in a consistent, desired state. Instead of manually installing packages, editing configuration files, and restarting services on every VM, I define the desired configuration in code and apply it repeatedly. It reduces configuration drift and manual errors.
