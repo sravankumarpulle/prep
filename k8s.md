@@ -21,90 +21,13 @@ Short, spoken-style answers with practical examples and copy-ready YAML.
 | Storage | Shared or separate as configured | `volumeClaimTemplates` commonly used | Often hostPath/node access |
 | Update | RollingUpdate/Recreate | RollingUpdate/OnDelete | RollingUpdate/OnDelete |
 
-**Deployment example:**
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx
-spec:
-  replicas: 2
-  selector:
-    matchLabels: {app: nginx}
-  template:
-    metadata:
-      labels: {app: nginx}
-    spec:
-      containers:
-        - name: nginx
-          image: nginx:1.27
-          ports:
-            - containerPort: 80
-```
-
-**StatefulSet example (requires a headless Service named `mysql` and a suitable StorageClass):**
-```yaml
-apiVersion: apps/v1
-kind: StatefulSet
-metadata:
-  name: mysql
-spec:
-  serviceName: mysql
-  replicas: 2
-  selector:
-    matchLabels: {app: mysql}
-  template:
-    metadata:
-      labels: {app: mysql}
-    spec:
-      containers:
-        - name: mysql
-          image: mysql:8.4
-          env:
-            - name: MYSQL_ROOT_PASSWORD
-              valueFrom:
-                secretKeyRef: {name: mysql-secret, key: root-password}
-          volumeMounts:
-            - {name: data, mountPath: /var/lib/mysql}
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        accessModes: [ReadWriteOnce]
-        resources:
-          requests: {storage: 10Gi}
-```
-> Interview note: This illustrates StatefulSet storage, not a production-ready replicated MySQL cluster. Each replica needs proper database configuration.
-
-**DaemonSet example:**
-```yaml
-apiVersion: apps/v1
-kind: DaemonSet
-metadata:
-  name: node-agent
-spec:
-  selector:
-    matchLabels: {app: node-agent}
-  template:
-    metadata:
-      labels: {app: node-agent}
-    spec:
-      containers:
-        - name: agent
-          image: fluent/fluent-bit:3.2
-```
-
 ## 2. PV, PVC, StorageClass, and Dynamic Provisioning
-
 **Q: What is PV?**  
 **Answer:** A PersistentVolume is a cluster storage resource, provisioned manually or dynamically, with a lifecycle independent of a particular pod.
-
 **Q: What is PVC?**  
 **Answer:** A PersistentVolumeClaim is the application's request for storage size, access mode, and optionally StorageClass. Kubernetes binds it to a suitable PV.
-
 **Q: What is dynamic provisioning?**  
 **Answer:** When I create a PVC referencing a StorageClass, the CSI provisioner automatically creates backing storage and a PV, then binds the PVC. In AKS, I commonly use Azure Disk for single-node block storage and Azure Files when shared file storage is needed.
-
 **Q: What are PVC access modes?**
 - **ReadWriteOnce (RWO):** Read/write mount by one node; multiple pods on that same node may use it.
 - **ReadOnlyMany (ROX):** Read-only mounts by multiple nodes.
@@ -274,49 +197,6 @@ spec:
 | `nginx.ingress.kubernetes.io/affinity: "cookie"` | Enable cookie-based session affinity |
 | `nginx.ingress.kubernetes.io/rewrite-target: "/$2"` | Rewrite path; requires compatible regex capture groups |
 | `nginx.ingress.kubernetes.io/limit-rps: "10"` | Limit requests per second per client IP, per controller replica |
-
-**Rewrite example (use together):**
-```yaml
-metadata:
-  annotations:
-    nginx.ingress.kubernetes.io/use-regex: "true"
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
-spec:
-  ingressClassName: nginx
-  rules:
-    - host: app.example.com
-      http:
-        paths:
-          - path: /api(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: api-service
-                port:
-                  number: 80
-```
-
-**Kong Ingress example:**
-```yaml
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: kong-web
-  annotations:
-    konghq.com/strip-path: "true"
-spec:
-  ingressClassName: kong
-  rules:
-    - host: api.example.com
-      http:
-        paths:
-          - path: /api
-            pathType: Prefix
-            backend:
-              service:
-                name: api-service
-                port:
-                  number: 80
 ```
 Kong-specific options commonly include `konghq.com/strip-path`, `konghq.com/methods`, and `konghq.com/plugins` (plugin resources must exist). Do not copy `nginx.ingress.kubernetes.io/*` annotations to Kong and expect them to work.
 
