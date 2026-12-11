@@ -93,22 +93,6 @@ Kafka is a distributed, durable event-streaming platform. Producers write record
 
 **Key metrics:** under-replicated/offline partitions, ISR shrink, request latency, produce/fetch errors, disk usage, controller quorum health, consumer lag, rebalance frequency, JVM/GC, network throughput.
 
-## 4. Apache Kafka vs Confluent Platform
-
-| Dimension | Apache Kafka | Confluent Platform / Confluent Cloud |
-|---|---|---|
-| Core | Open-source Kafka broker and clients | Kafka-based commercial ecosystem and managed cloud offering |
-| Deployment | Self-managed on VM, bare metal or Kubernetes | Self-managed Confluent Platform or managed Confluent Cloud |
-| Operations | Team owns patching, sizing, monitoring and DR | Platform adds enterprise tooling; Cloud offloads much infrastructure operations |
-| Integrations | Kafka Connect framework and community connectors | Expanded managed/enterprise connector catalog, depending on edition |
-| Schemas | Optional third-party/compatible registry | Confluent Schema Registry and governance tooling |
-| Processing | Kafka Streams, Connect; integrate with Flink/Spark | Additional stream processing offerings, including Flink in supported products |
-| Security | TLS, SASL, ACLs and custom integrations | Additional governance/security features vary by plan/product |
-| Cost | No Kafka software license fee; infrastructure/ops cost | Commercial subscriptions and/or usage charges |
-| Portability | Broad Kafka API ecosystem | Kafka-compatible core, but proprietary services/features may introduce lock-in |
-
-**Interview answer:** “Apache Kafka is the distributed event-streaming engine. Confluent packages Kafka with additional managed operations, connectors, schema/governance and enterprise capabilities. I choose based on operating effort, compliance, integration requirements and total cost.”
-
 ## 6. Big data ecosystem
 
 ### Apache Airflow: orchestration
@@ -149,6 +133,23 @@ Kafka is a distributed, durable event-streaming platform. Producers write record
 - Each application has an **ApplicationMaster** coordinating its containers/tasks.
 - YARN runs Spark and other distributed frameworks; it is **not** a storage layer or data processing engine itself.
 - Kubernetes can be an alternative cluster manager for Spark and Flink; YARN is common in Hadoop estates.
+
+## 4. Apache Kafka vs Confluent Platform
+
+| Dimension | Apache Kafka | Confluent Platform / Confluent Cloud |
+|---|---|---|
+| Core | Open-source Kafka broker and clients | Kafka-based commercial ecosystem and managed cloud offering |
+| Deployment | Self-managed on VM, bare metal or Kubernetes | Self-managed Confluent Platform or managed Confluent Cloud |
+| Operations | Team owns patching, sizing, monitoring and DR | Platform adds enterprise tooling; Cloud offloads much infrastructure operations |
+| Integrations | Kafka Connect framework and community connectors | Expanded managed/enterprise connector catalog, depending on edition |
+| Schemas | Optional third-party/compatible registry | Confluent Schema Registry and governance tooling |
+| Processing | Kafka Streams, Connect; integrate with Flink/Spark | Additional stream processing offerings, including Flink in supported products |
+| Security | TLS, SASL, ACLs and custom integrations | Additional governance/security features vary by plan/product |
+| Cost | No Kafka software license fee; infrastructure/ops cost | Commercial subscriptions and/or usage charges |
+| Portability | Broad Kafka API ecosystem | Kafka-compatible core, but proprietary services/features may introduce lock-in |
+
+**Interview answer:** “Apache Kafka is the distributed event-streaming engine. Confluent packages Kafka with additional managed operations, connectors, schema/governance and enterprise capabilities. I choose based on operating effort, compliance, integration requirements and total cost.”
+
 ## 5. Three-broker HA Kafka cluster on Kubernetes (Strimzi + KRaft)
 
 ### 5.1 Design and prerequisites
