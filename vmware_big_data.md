@@ -109,6 +109,46 @@ Kafka is a distributed, durable event-streaming platform. Producers write record
 
 **Interview answer:** “Apache Kafka is the distributed event-streaming engine. Confluent packages Kafka with additional managed operations, connectors, schema/governance and enterprise capabilities. I choose based on operating effort, compliance, integration requirements and total cost.”
 
+## 6. Big data ecosystem
+
+### Apache Airflow: orchestration
+
+- Schedules and coordinates workflows represented as DAGs (directed acyclic graphs).
+- Scheduler decides eligible tasks; executors/workers run tasks; metadata database stores task state; web UI supports visibility.
+- Typical pipeline: ingest -> validate -> submit Spark job -> quality checks -> publish -> notify.
+- Airflow is **not** the engine that processes large datasets; it invokes processing systems.
+- Best practices: idempotent tasks, retries/backoff, sensible timeouts, secrets via backend, observability, pools and concurrency controls.
+
+### Apache Spark: batch and unified analytics
+
+- Distributed compute engine for SQL, DataFrames, ETL, ML and streaming micro-batches.
+- **Driver** builds execution plan and schedules tasks; **executors** process partitions; cluster manager allocates resources (Kubernetes, YARN, standalone).
+- Transformations are lazy; actions trigger execution; shuffle redistributes data and is expensive.
+- Spark Structured Streaming can run continuous applications, commonly with micro-batch execution.
+- Good for large ETL, joins, analytics and lakehouse processing. Tune partitioning, skew, memory, shuffle, checkpointing and file sizes.
+
+### Apache Flink: stateful stream processing
+
+- Distributed engine for low-latency event-by-event stream processing and batch workloads.
+- **JobManager** coordinates jobs/checkpoints; **TaskManagers** execute parallel operators.
+- Supports event time, watermarks, windows, keyed state, checkpoints and savepoints.
+- Good for fraud detection, real-time enrichment, complex event processing and streaming aggregations.
+- Checkpoints support fault recovery; savepoints support controlled upgrades/migrations. End-to-end exactly-once depends on sources/sinks and configuration.
+
+### HDFS: distributed storage
+
+- Hadoop Distributed File System stores large files as blocks across **DataNodes**.
+- **NameNode** maintains filesystem namespace and block metadata; DataNodes serve blocks.
+- Replication (often three copies) or erasure coding provides durability; rack awareness improves fault tolerance.
+- Optimized for large sequential I/O, not low-latency small-file workloads. HA NameNodes and journal coordination are needed for production.
+- Cloud object storage (S3/ADLS/GCS) is often used instead of HDFS in cloud-native architectures.
+
+### YARN: Hadoop resource management
+
+- **ResourceManager** allocates cluster resources; **NodeManagers** manage resources on worker nodes.
+- Each application has an **ApplicationMaster** coordinating its containers/tasks.
+- YARN runs Spark and other distributed frameworks; it is **not** a storage layer or data processing engine itself.
+- Kubernetes can be an alternative cluster manager for Spark and Flink; YARN is common in Hadoop estates.
 ## 5. Three-broker HA Kafka cluster on Kubernetes (Strimzi + KRaft)
 
 ### 5.1 Design and prerequisites
@@ -331,46 +371,7 @@ kubectl -n kafka describe kafka prod-kafka
 - Controller quorum loss: check controller pods, persistent storage and network; do not blindly replace quorum data.
 - Slow consumers: inspect lag by group/partition, rebalance churn, processing throughput and downstream dependencies.
 
-## 6. Big data ecosystem
 
-### Apache Airflow: orchestration
-
-- Schedules and coordinates workflows represented as DAGs (directed acyclic graphs).
-- Scheduler decides eligible tasks; executors/workers run tasks; metadata database stores task state; web UI supports visibility.
-- Typical pipeline: ingest -> validate -> submit Spark job -> quality checks -> publish -> notify.
-- Airflow is **not** the engine that processes large datasets; it invokes processing systems.
-- Best practices: idempotent tasks, retries/backoff, sensible timeouts, secrets via backend, observability, pools and concurrency controls.
-
-### Apache Spark: batch and unified analytics
-
-- Distributed compute engine for SQL, DataFrames, ETL, ML and streaming micro-batches.
-- **Driver** builds execution plan and schedules tasks; **executors** process partitions; cluster manager allocates resources (Kubernetes, YARN, standalone).
-- Transformations are lazy; actions trigger execution; shuffle redistributes data and is expensive.
-- Spark Structured Streaming can run continuous applications, commonly with micro-batch execution.
-- Good for large ETL, joins, analytics and lakehouse processing. Tune partitioning, skew, memory, shuffle, checkpointing and file sizes.
-
-### Apache Flink: stateful stream processing
-
-- Distributed engine for low-latency event-by-event stream processing and batch workloads.
-- **JobManager** coordinates jobs/checkpoints; **TaskManagers** execute parallel operators.
-- Supports event time, watermarks, windows, keyed state, checkpoints and savepoints.
-- Good for fraud detection, real-time enrichment, complex event processing and streaming aggregations.
-- Checkpoints support fault recovery; savepoints support controlled upgrades/migrations. End-to-end exactly-once depends on sources/sinks and configuration.
-
-### HDFS: distributed storage
-
-- Hadoop Distributed File System stores large files as blocks across **DataNodes**.
-- **NameNode** maintains filesystem namespace and block metadata; DataNodes serve blocks.
-- Replication (often three copies) or erasure coding provides durability; rack awareness improves fault tolerance.
-- Optimized for large sequential I/O, not low-latency small-file workloads. HA NameNodes and journal coordination are needed for production.
-- Cloud object storage (S3/ADLS/GCS) is often used instead of HDFS in cloud-native architectures.
-
-### YARN: Hadoop resource management
-
-- **ResourceManager** allocates cluster resources; **NodeManagers** manage resources on worker nodes.
-- Each application has an **ApplicationMaster** coordinating its containers/tasks.
-- YARN runs Spark and other distributed frameworks; it is **not** a storage layer or data processing engine itself.
-- Kubernetes can be an alternative cluster manager for Spark and Flink; YARN is common in Hadoop estates.
 
 ### How the tools work together
 
